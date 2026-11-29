@@ -1,0 +1,154 @@
+{
+  "content": {
+    "brand_name": "M Nas Solutions",
+    "nav_home": "Home",
+    "nav_services": "Services",
+    "nav_about": "About",
+    "nav_contact": "Contact",
+    "nav_mart": "Online Mart",
+    "nav_admin": "Admin",
+    "nav_book_btn": "Book Now",
+    "hero_badge": "Premier Technical & Engineering Services",
+    "hero_title": "Expert Solutions for Your Digital World",
+    "hero_desc": "From micro-soldering and motherboard repair to enterprise IT infrastructure, we deliver the precision expertise you need to succeed.",
+    "hero_btn_book": "Schedule a Service",
+    "hero_btn_explore": "Explore Services",
+    "services_badge": "Full-Spectrum Technical Solutions",
+    "services_title": "Our Core Services",
+    "services_p": "Specialized high-grade technical solutions engineered for individuals, creators, and modern businesses.",
+    "booking_badge": "Quick & Easy Scheduling",
+    "booking_title": "Schedule a Technical Session",
+    "booking_desc": "Book certified electronics repair, motherboard micro-soldering, or enterprise networking with M Nas Solutions. Instant confirmation.",
+    "form_label_name": "Full Name",
+    "form_label_email": "Email Address",
+    "form_label_phone": "Phone Number (WhatsApp Preferred)",
+    "form_label_service": "Service Required",
+    "form_label_date": "Preferred Date",
+    "form_label_time": "Preferred Time Window",
+    "form_submit_btn": "Confirm Booking",
+    "form_guarantee_text": "Free 15-minute diagnostic intake. No obligation if repair is deemed impractical.",
+    "why_title": "Why Choose M Nas Solutions?",
+    "why_subtitle": "Engineered for absolute reliability, precision craftsmanship, and lightning-fast turnarounds.",
+    "why_card1_title": "Certified Technicians",
+    "why_card1_desc": "Our engineers carry industry-leading hardware and network certifications with thousands of successful repairs.",
+    "why_card2_title": "90-Day Guarantee",
+    "why_card2_desc": "Every motherboard solder, chip replacement, and system repair is backed by our comprehensive warranty.",
+    "why_card3_title": "Direct WhatsApp Support",
+    "why_card3_desc": "Stay in direct contact with Super Admin at 07069036157 with live status updates.",
+    "why_card4_title": "Rapid Turnaround",
+    "why_card4_desc": "Same-day diagnostics for laptops and mobile devices, minimizing disruption to your workflow.",
+    "about_badge": "Discover Our Journey",
+    "about_title": "Our Mission & Vision",
+    "about_desc": "Empowering individuals, creators, and modern enterprises through reliable, certified, and state-of-the-art technical solutions since 2020.",
+    "about_story_title": "Engineering Precision Since 2020",
+    "about_story_p1": "Founded in Kano State, M Nas Solutions started with a mission to bridge the gap between fragile modern electronics and reliable, board-level repair expertise. We believe technology should last.",
+    "about_story_p2": "Today, our laboratory handles advanced micro-soldering, enterprise IT infrastructures, cloud migrations, and corporate cybersecurity audits for clients across Nigeria.",
+    "about_mission_title": "Our Mission",
+    "about_mission_p": "To deliver honest, world-class technical engineering and diagnostics that eliminate digital downtime for our clients.",
+    "about_vision_title": "Our Vision",
+    "about_vision_p": "To become West Africa's foremost precision hardware diagnostics laboratory and integrated IT engineering firm.",
+    "contact_badge": "We're Here For You",
+    "contact_title": "Get In Touch With Us",
+    "contact_desc": "Have an inquiry, need a diagnostic quote, or want to discuss a customized project? Drop us a line below or reach us directly.",
+    "contact_card_title": "Direct Contact Channels",
+    "company_phone": "+234 706 903 6157",
+    "company_whatsapp": "07069036157",
+    "company_email1": "mnassolutions007@gmail.com",
+    "company_email2": "mnasonlinemart@gmail.com",
+    "company_address": "Na'ibawa, Layin Masallaci Yar'Akwaa NO 366, Kano State, Nigeria",
+    "business_hours": "Mon - Sat: 8:00 AM - 6:00 PM | Sunday: Emergency Support Only",
+    "stat_devices": "1,200+",
+    "stat_rate": "99.4%",
+    "stat_years": "6+",
+    "stat_support": "24/7",
+    "notif_header_title": "Appointment Notifications",
+    "notif_empty_msg": "No accepted appointment notifications yet. Submit a booking or look up below.",
+    "notif_lookup_placeholder": "Enter Phone or Email...",
+    "notif_lookup_btn_text": "Check Status",
+    "ai_assistant_name": "M Nas AI Assistant",
+    "ai_assistant_subtitle": "Online • Voice Enabled",
+    "ai_welcome_msg": "Hello! 👋 I am your M Nas AI Assistant. How can I help you today? Ask questions or tap the phone icon to start a Voice Call!",
+    "ai_voice_greeting": "Hello! Welcome to M Nas Solutions. I am your live AI diagnostic engineer. What device issue or technical service can I help you with today?",
+    "footer_about": "Your trusted partner for modern technical solutions, certified hardware diagnostics, electronics repair, and enterprise IT consulting.",
+    "footer_quick_links": "Quick Links",
+    "footer_services_title": "E-Commerce & Help",
+    "footer_location_title": "Office Location",
+    "footer_copyright": "© 2026 M Nas Solutions. All rights reserved.",
+    "booking_services": "Electronics Repair,Technical Support & OS Diagnostics,Network Infrastructure,Cloud Migration,Cyber Security & Malware Removal,Data Recovery,General Technical Consultation"
+  },
+  "services": [
+    {
+      "id": 1,
+      "name": "Electronics Repair",
+      "icon": "fas fa-microchip",
+      "description": "Advanced board-level diagnostics, component replacement, and repair for laptops, phones, and hardware.",
+      "features": [
+        "Chip-level micro-soldering & BGA reballing",
+        "Display, digitizer & hinge replacement",
+        "Power rail & liquid damage recovery"
+      ],
+      "in_booking": 1
+    },
+    {
+      "id": 2,
+      "name": "Technical Support",
+      "icon": "fas fa-headset",
+      "description": "Rapid response troubleshooting for operating systems, corrupted data, malware removal, and driver conflicts.",
+      "features": [
+        "Windows & macOS operating system support",
+        "Data backup & file recovery",
+        "Remote & on-site assistance"
+      ],
+      "in_booking": 1
+    },
+    {
+      "id": 3,
+      "name": "Network & Infrastructure",
+      "icon": "fas fa-network-wired",
+      "description": "Enterprise WiFi setup, secure router configurations, firewall installations, and structured cabling.",
+      "features": [
+        "Seamless mesh WiFi deployments",
+        "VLAN segmentation & QoS configuration",
+        "Hardware firewall & VPN gateway setup"
+      ],
+      "in_booking": 1
+    },
+    {
+      "id": 4,
+      "name": "Cloud Migration",
+      "icon": "fas fa-cloud",
+      "description": "Transition legacy workflows into robust cloud environments with zero data loss.",
+      "features": [
+        "Google Workspace & MS 365 setup",
+        "AWS & Azure cloud setup",
+        "Automated off-site disaster backups"
+      ],
+      "in_booking": 1
+    },
+    {
+      "id": 5,
+      "name": "Data Recovery",
+      "icon": "fas fa-database",
+      "description": "Specialized recovery protocols for corrupted SSDs, dropped hard drives, formatted partitions, and RAID arrays.",
+      "features": [
+        "Logical & physical sector recovery",
+        "Formatted drive retrieval",
+        "Confidentiality guaranteed"
+      ],
+      "in_booking": 1
+    },
+    {
+      "id": 6,
+      "name": "Cyber Security & Audits",
+      "icon": "fas fa-shield-alt",
+      "description": "Proactive vulnerability assessments, malware remediation, and security hardening.",
+      "features": [
+        "Ransomware neutralization",
+        "Security posture & vulnerability audits",
+        "Endpoint encryption & MFA enforcement"
+      ],
+      "in_booking": 1
+    }
+  ],
+  "confirmed_notifications": []
+}

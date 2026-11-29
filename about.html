@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - M Nas Solutions</title>
+    <meta name="description" content="Learn about M Nas Solutions - our mission, certified technicians, company values, and dedication to excellence in technical services and engineering.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="M Nas Solutions Logo" class="logo-img" id="logoTapAdmin">
+                <a href="index.html" class="logo" data-content="brand_name">M Nas Solutions</a>
+            </div>
+            <div class="nav-actions-mobile">
+                <button id="notifBellBtnMobile" class="notif-btn" aria-label="Appointment Notifications" title="Appointment Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-badge" id="notifBadgeMobile">0</span>
+                </button>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" data-content="nav_home">Home</a></li>
+                <li><a href="services.html" data-content="nav_services">Services</a></li>
+                <li><a href="about.html" class="active" data-content="nav_about">About</a></li>
+                <li><a href="contact.html" data-content="nav_contact">Contact</a></li>
+                <li><a href="https://mnasonlinemart.vercel.app" target="_blank" rel="noopener noreferrer"><span data-content="nav_mart">Online Mart</span> <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a></li>
+                <li><a href="index.html#book" class="btn-primary"><i class="fas fa-calendar-check"></i> <span data-content="nav_book_btn">Book Now</span></a></li>
+                <li>
+                    <button id="notifBellBtn" class="notif-btn" aria-label="Appointment Notifications" title="Check Appointment Status">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Appointment Notification Dropdown -->
+    <div id="notifDropdown" class="notif-dropdown" aria-hidden="true">
+        <div class="notif-header">
+            <h4><i class="fas fa-bell" style="color: var(--primary);"></i> <span data-content="notif_header_title">Appointment Notifications</span></h4>
+            <button class="notif-close-btn" id="notifCloseBtn" aria-label="Close Notifications">&times;</button>
+        </div>
+        <div class="notif-body" id="notifList">
+            <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted);">
+                <i class="fas fa-bell-slash" style="font-size: 2rem; margin-bottom: 0.75rem; opacity: 0.5;"></i>
+                <p data-content="notif_empty_msg">No accepted appointment notifications yet. Submit a booking or look up below.</p>
+            </div>
+        </div>
+        <div class="notif-lookup-box">
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                <i class="fas fa-search"></i> Check status by your Phone or Email:
+            </p>
+            <form class="notif-lookup-form" id="notifLookupForm">
+                <input type="text" class="notif-lookup-input" id="notifLookupInput" placeholder="Enter Phone or Email..." required>
+                <button type="submit" class="notif-lookup-btn" data-content="notif_lookup_btn_text"><i class="fas fa-search"></i> Check</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-compass"></i> Discover Our Journey
+            </div>
+            <h1>Our Mission & Vision</h1>
+            <p>Empowering individuals, creators, and modern enterprises through reliable, certified, and state-of-the-art technical solutions since 2020.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="grid-2">
+            <div>
+                <span style="color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em;">Our Story</span>
+                <h2 style="font-size: 2.25rem; font-weight: 800; margin: 0.5rem 0 1.25rem; line-height: 1.2;">Pioneering Technical Precision in West Africa</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.7;">
+                    M Nas Solutions originated with a clear focus: to bridge the gap between complex digital hardware challenges and accessible, trustworthy engineering support. Over the years, we have evolved into a full-scale digital consulting and electronics engineering brand.
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.05rem; line-height: 1.7;">
+                    Whether repairing delicate micro-electronics, deploying fault-tolerant enterprise networks, or facilitating cloud migrations, our team adheres to international standards of diagnostics, customer transparency, and engineering integrity.
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="services.html" class="btn-primary">Browse Services</a>
+                    <a href="contact.html" class="btn-secondary">Speak to an Expert</a>
+                </div>
+            </div>
+            <div style="background: var(--bg-alt); padding: 2.75rem; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                <h3 style="margin-bottom: 1.75rem; font-size: 1.5rem; font-weight: 700;">Our Guiding Principles</h3>
+                <div style="margin-bottom: 1.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;">
+                        <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                        <strong style="font-size: 1.1rem;">Integrity & Transparency</strong>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); padding-left: 1.75rem;">
+                        We conduct honest initial diagnostic evaluations with upfront quotes. No hidden costs or surprise surcharges.
+                    </p>
+                </div>
+                <div style="margin-bottom: 1.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;">
+                        <i class="fas fa-bolt" style="color: var(--secondary);"></i>
+                        <strong style="font-size: 1.1rem;">Engineering Innovation</strong>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); padding-left: 1.75rem;">
+                        Equipped with modern micro-soldering stations, thermal cameras, and oscilloscopes for precise hardware triage.
+                    </p>
+                </div>
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;">
+                        <i class="fas fa-users" style="color: var(--accent);"></i>
+                        <strong style="font-size: 1.1rem;">Customer-First Commitment</strong>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); padding-left: 1.75rem;">
+                        We protect your privacy, treat your data with stringent confidentiality, and offer warranties on our completed repairs.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-banner" style="margin-top: 5rem;">
+            <div class="stat-item">
+                <div class="stat-num">1,200+</div>
+                <div class="stat-label">Successful Repairs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">99.4%</div>
+                <div class="stat-label">Customer Satisfaction</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Data Privacy Assured</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">6+</div>
+                <div class="stat-label">Years Operating</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <img src="logo.png" alt="M Nas Solutions Logo">
+                    <span data-content="brand_name">M Nas Solutions</span>
+                </div>
+                <p data-content="footer_about">Your trusted partner for modern technical solutions, certified hardware diagnostics, electronics repair, and enterprise IT consulting.</p>
+                <div class="footer-contacts">
+                    <a href="mailto:mnassolutions007@gmail.com"><i class="fas fa-envelope"></i> mnassolutions007@gmail.com</a>
+                    <a href="mailto:send2muhammadsaadahmad@gmail.com"><i class="fas fa-envelope"></i> send2muhammadsaadahmad@gmail.com</a>
+                    <a href="mailto:mnassolutions@gmail.com"><i class="fas fa-envelope"></i> mnassolutions@gmail.com</a>
+                    <a href="tel:+2347069036157"><i class="fas fa-phone"></i> +234 706 903 6157</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://wa.me/2347069036157" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="index.html#book">Book Appointment</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>E-Commerce & Help</h4>
+                <ul>
+                    <li><a href="https://mnasonlinemart.vercel.app" target="_blank" rel="noopener noreferrer">M Nas Online Mart <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a></li>
+                    <li><a href="services.html">Diagnostics Guide</a></li>
+                    <li><a href="contact.html">Customer Support</a></li>
+                    </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Office Location</h4>
+                <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
+                    <i class="fas fa-location-dot" style="color: var(--primary-light); margin-right: 0.25rem;"></i>
+                    Na'ibawa, Layin Masallaci Yar'Akwaa NO 366,<br>
+                    Kano State, Nigeria
+                </p>
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: #94A3B8;">
+                    <strong>Business Hours:</strong><br>
+                    Mon - Sat: 8:00 AM - 6:00 PM<br>
+                    Sunday: Emergency Support
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 M Nas Solutions. All rights reserved.</div>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="about.html" style="color: inherit;">Terms of Service</a>
+                <a href="about.html" style="color: inherit;">Privacy Policy</a>
+                </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- AI Assistant Floating Launcher -->
+    <button id="aiLauncherBtn" class="ai-launcher-btn" aria-label="Open AI Assistant & Voice Call">
+        <div class="ai-launcher-avatar">
+            <i class="fas fa-robot"></i>
+            <span class="ai-status-pulse"></span>
+        </div>
+        <span class="ai-launcher-text">AI Support & Voice</span>
+    </button>
+
+    <!-- AI Chat Window -->
+    <div id="aiChatWindow" class="ai-chat-window">
+        <div class="ai-chat-header">
+            <div class="ai-header-info">
+                <div class="ai-header-avatar">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div>
+                    <div class="ai-header-name">M Nas AI Assistant</div>
+                    <div class="ai-header-subtitle">
+                        <span style="width: 7px; height: 7px; background: #34D399; border-radius: 50%; display: inline-block;"></span>
+                        Online • Voice Enabled
+                    </div>
+                </div>
+            </div>
+            <div class="ai-header-actions">
+                <button id="aiStartVoiceCallBtn" class="ai-header-btn" title="Start Live Voice Call" aria-label="Start Voice Call">
+                    <i class="fas fa-phone"></i>
+                </button>
+                <button id="aiMuteTtsBtn" class="ai-header-btn" title="Toggle Speech Output" aria-label="Toggle Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button id="aiCloseChatBtn" class="ai-header-btn" title="Close Chat" aria-label="Close Chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="aiChatMessages" class="ai-chat-messages">
+            <div class="ai-msg bot">
+                <div class="ai-msg-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-msg-bubble">
+                    Hello! 👋 I am your <strong>M Nas AI Assistant</strong>. How can I help you today?
+                    <br><br>
+                    Ask any questions about our <em>diagnostics, electronics repair, company values, or location</em>, or click <i class="fas fa-phone"></i> to start a <strong>Live Voice Call</strong>!
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick suggestion chips -->
+        <div class="ai-chips-container">
+            <button class="ai-chip" onclick="sendAiChip('Where is your workshop located?')">📍 Workshop Address</button>
+            <button class="ai-chip" onclick="sendAiChip('What electronics do you repair?')">🔧 Electronics Repair</button>
+            <button class="ai-chip" onclick="sendAiChip('How do I book an appointment?')">📅 Book Session</button>
+            <button class="ai-chip" onclick="startAiVoiceCall()">📞 Start Voice Call</button>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="ai-chat-input-bar">
+            <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Type or click mic to speak..." autocomplete="off">
+            <button id="aiVoiceDictationBtn" class="ai-voice-input-btn" title="Voice Input" aria-label="Speech to text">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <button id="aiSendBtn" class="ai-send-btn" title="Send message" aria-label="Send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- AI Live Voice Call Modal -->
+    <div id="aiCallModal" class="ai-call-modal">
+        <div class="ai-call-card">
+            <div class="ai-call-avatar-wrapper">
+                <div class="ai-call-wave"></div>
+                <div class="ai-call-wave wave-2"></div>
+                <div class="ai-call-wave wave-3"></div>
+                <div class="ai-call-avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+            </div>
+
+            <div class="ai-call-title">M Nas Engineer AI</div>
+            <div id="aiCallStatus" class="ai-call-status">
+                <span style="width: 8px; height: 8px; background: #34D399; border-radius: 50%; display: inline-block;"></span>
+                Connected • Listening...
+            </div>
+            <div id="aiCallTimer" class="ai-call-timer">00:00</div>
+
+            <!-- Equalizer Visualizer -->
+            <div class="ai-visualizer" id="aiVisualizer">
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div>
+            </div>
+
+            <div id="aiCallLiveSpeech" class="ai-call-live-speech">
+                "Hello! I am on the line. What questions do you have about M Nas Solutions?"
+            </div>
+
+            <div class="ai-call-controls">
+                <button id="aiCallMuteMicBtn" class="ai-call-btn" title="Mute Microphone" aria-label="Mute mic">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="aiCallEndBtn" class="ai-call-btn end-call" title="End Call" aria-label="End call">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+                <button id="aiCallSwitchChatBtn" class="ai-call-btn" title="Switch to Text Chat" aria-label="Switch to chat">
+                    <i class="fas fa-comment-dots"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

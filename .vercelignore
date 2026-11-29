@@ -1,0 +1,12 @@
+# Vercel ignore — do not deploy dev/server files
+wamp64/
+*.sql
+*.log
+.env
+.env.local
+db_backup/
+node_modules/
+.git/
+*.bak
+thumbs.db
+desktop.ini

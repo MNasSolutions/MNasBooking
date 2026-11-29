@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - M Nas Solutions</title>
+    <meta name="description" content="Reach out to M Nas Solutions. Get in touch for technical inquiries, emergency diagnostic services, or enterprise project requests.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="M Nas Solutions Logo" class="logo-img" id="logoTapAdmin">
+                <a href="index.html" class="logo">M Nas Solutions</a>
+            </div>
+            <!-- Mobile: bell + hamburger -->
+            <div class="nav-actions-mobile">
+                <button id="notifBellBtnMobile" class="notif-btn" aria-label="Appointment Notifications" title="Appointment Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-badge" id="notifBadgeMobile">0</span>
+                </button>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="https://mnasonlinemart.vercel.app" target="_blank" rel="noopener noreferrer">Online Mart <i class="fas fa-arrow-up-right-from-square" style="font-size:0.75rem;"></i></a></li>
+                <li><a href="index.html#book" class="btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+                <li>
+                    <button id="notifBellBtn" class="notif-btn" aria-label="Appointment Notifications" title="Check Appointment Status">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Appointment Notification Dropdown -->
+    <div id="notifDropdown" class="notif-dropdown" aria-hidden="true">
+        <div class="notif-header">
+            <h4><i class="fas fa-bell" style="color:var(--primary);"></i> Appointment Notifications</h4>
+            <button class="notif-close-btn" id="notifCloseBtn" aria-label="Close Notifications">&times;</button>
+        </div>
+        <div class="notif-body" id="notifList">
+            <div style="text-align:center;padding:2rem 1rem;color:var(--text-muted);">
+                <i class="fas fa-bell-slash" style="font-size:2rem;margin-bottom:0.75rem;opacity:0.5;"></i>
+                <p>No appointment notifications yet. Look up your booking below.</p>
+            </div>
+        </div>
+        <div class="notif-lookup-box">
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.5rem;">
+                <i class="fas fa-search"></i> Check status by Phone or Email:
+            </p>
+            <form class="notif-lookup-form" id="notifLookupForm">
+                <input type="text" class="notif-lookup-input" id="notifLookupInput" placeholder="Enter Phone or Email..." required>
+                <button type="submit" class="notif-lookup-btn"><i class="fas fa-search"></i> Check</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-comments"></i> We're Here For You
+            </div>
+            <h1>Get In Touch With Us</h1>
+            <p>Have an inquiry, need a diagnostic quote, or want to discuss a customized project? Drop us a line or reach us directly.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="grid-contact">
+            <!-- Contact Info -->
+            <div class="contact-info-card">
+                <h3 style="font-size:1.35rem;font-weight:700;">Direct Contact Channels</h3>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-item-content">
+                        <strong>Workshop & Office</strong>
+                        <p>Na'ibawa, Layin Masallaci Yar'Akwaa NO 366, Kano, Nigeria</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon" style="color:#25D366;background:rgba(37,211,102,0.1);">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <strong>WhatsApp Direct</strong>
+                        <p><a href="https://wa.me/2347069036157" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">+234 706 903 6157</a></p>
+                        <p style="font-size:0.8rem;color:var(--text-muted);">Instant messaging & quick inquiries</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-item-content">
+                        <strong>Official Emails</strong>
+                        <p><a href="mailto:mnassolutions007@gmail.com">mnassolutions007@gmail.com</a></p>
+                        <p><a href="mailto:send2muhammadsaadahmad@gmail.com">send2muhammadsaadahmad@gmail.com</a></p>
+                        <p><a href="mailto:mnassolutions@gmail.com">mnassolutions@gmail.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-item-content">
+                        <strong>Phone</strong>
+                        <p><a href="tel:+2347069036157">+234 706 903 6157</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-item-content">
+                        <strong>Business Hours</strong>
+                        <p>Monday – Saturday: 8:00 AM – 6:00 PM</p>
+                        <p style="font-size:0.8rem;color:var(--text-muted);">Sunday: Emergency Support Only</p>
+                    </div>
+                </div>
+
+                <!-- WhatsApp CTA -->
+                <a href="https://wa.me/2347069036157?text=Hello%20M%20Nas%20Solutions,%20I%20need%20technical%20assistance." target="_blank" rel="noopener noreferrer"
+                    style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;background:#25D366;color:#fff;border-radius:12px;font-weight:700;font-size:0.95rem;text-decoration:none;margin-top:0.5rem;transition:all 0.2s;">
+                    <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i> Chat with Us on WhatsApp
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="card" style="padding:2.75rem;">
+                <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">Send Us a Message</h3>
+                <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.95rem;">Fill out the form and our team will respond within 24 hours.</p>
+
+                <form id="contactForm" action="save_contact.php" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Muhammad Saad" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone / WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+234 700 000 0000" autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g. Laptop Motherboard Repair Inquiry" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Describe the issue or service you require in detail..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="contactSubmitBtn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <img src="logo.png" alt="M Nas Solutions Logo">
+                    <span>M Nas Solutions</span>
+                </div>
+                <p>Your trusted partner for modern technical solutions, certified hardware diagnostics, electronics repair, and enterprise IT consulting.</p>
+                <div class="footer-contacts">
+                    <a href="mailto:mnassolutions007@gmail.com"><i class="fas fa-envelope"></i> mnassolutions007@gmail.com</a>
+                    <a href="mailto:send2muhammadsaadahmad@gmail.com"><i class="fas fa-envelope"></i> send2muhammadsaadahmad@gmail.com</a>
+                    <a href="mailto:mnassolutions@gmail.com"><i class="fas fa-envelope"></i> mnassolutions@gmail.com</a>
+                    <a href="tel:+2347069036157"><i class="fas fa-phone"></i> +234 706 903 6157</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://wa.me/2347069036157" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/m_nas_solutions/" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="index.html#book">Book Appointment</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>E-Commerce & Help</h4>
+                <ul>
+                    <li><a href="https://mnasonlinemart.vercel.app" target="_blank" rel="noopener noreferrer">M Nas Online Mart <i class="fas fa-arrow-up-right-from-square" style="font-size:0.75rem;"></i></a></li>
+                    <li><a href="services.html">Diagnostics Guide</a></li>
+                    <li><a href="contact.html">Customer Support</a></li>
+                    <li><a href="admin/login.php"><i class="fas fa-lock" style="font-size:0.8rem;"></i> Admin Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Office Location</h4>
+                <p style="color:#94A3B8;font-size:0.9rem;line-height:1.6;">
+                    <i class="fas fa-location-dot" style="color:var(--primary-light);margin-right:0.25rem;"></i>
+                    Na'ibawa, Layin Masallaci Yar'Akwaa NO 366,<br>Kano State, Nigeria
+                </p>
+                <div style="margin-top:1rem;font-size:0.85rem;color:#94A3B8;">
+                    <strong>Business Hours:</strong><br>
+                    Mon – Sat: 8:00 AM – 6:00 PM<br>
+                    Sunday: Emergency Support
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 M Nas Solutions. All rights reserved.</div>
+            <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+                <a href="about.html" style="color:inherit;">Terms of Service</a>
+                <a href="about.html" style="color:inherit;">Privacy Policy</a>
+                <a href="admin/login.php" style="color:var(--primary-light);font-weight:600;"><i class="fas fa-shield-halved"></i> Admin Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- AI Launcher -->
+    <button id="aiLauncherBtn" class="ai-launcher-btn" aria-label="Open AI Assistant">
+        <div class="ai-launcher-avatar">
+            <i class="fas fa-robot"></i>
+            <span class="ai-status-pulse"></span>
+        </div>
+        <span class="ai-launcher-text">AI Support & Voice</span>
+    </button>
+
+    <!-- AI Chat Window -->
+    <div id="aiChatWindow" class="ai-chat-window">
+        <div class="ai-chat-header">
+            <div class="ai-header-info">
+                <div class="ai-header-avatar"><i class="fas fa-headset"></i></div>
+                <div>
+                    <div class="ai-header-name">M Nas AI Assistant</div>
+                    <div class="ai-header-subtitle">
+                        <span style="width:7px;height:7px;background:#34D399;border-radius:50%;display:inline-block;"></span>
+                        Online • Voice Enabled
+                    </div>
+                </div>
+            </div>
+            <div class="ai-header-actions">
+                <button id="aiStartVoiceCallBtn" class="ai-header-btn" title="Start Voice Call"><i class="fas fa-phone"></i></button>
+                <button id="aiMuteTtsBtn" class="ai-header-btn" title="Toggle Speech"><i class="fas fa-volume-up"></i></button>
+                <button id="aiCloseChatBtn" class="ai-header-btn" title="Close Chat"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div id="aiChatMessages" class="ai-chat-messages">
+            <div class="ai-msg bot">
+                <div class="ai-msg-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-msg-bubble">Hello! 👋 I am your <strong>M Nas AI Assistant</strong>. Have questions? I'm here to help!</div>
+            </div>
+        </div>
+        <div class="ai-chips-container">
+            <button class="ai-chip" onclick="sendAiChip('Where is your workshop located?')">📍 Location</button>
+            <button class="ai-chip" onclick="sendAiChip('What electronics do you repair?')">🔧 Repairs</button>
+            <button class="ai-chip" onclick="sendAiChip('How much is diagnostic inspection?')">💰 Pricing</button>
+            <button class="ai-chip" onclick="startAiVoiceCall()">📞 Voice Call</button>
+        </div>
+        <div class="ai-chat-input-bar">
+            <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Type a message..." autocomplete="off">
+            <button id="aiVoiceDictationBtn" class="ai-voice-input-btn" title="Voice Input"><i class="fas fa-microphone"></i></button>
+            <button id="aiSendBtn" class="ai-send-btn" title="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- AI Voice Call Modal -->
+    <div id="aiCallModal" class="ai-call-modal">
+        <div class="ai-call-card">
+            <div class="ai-call-avatar-wrapper">
+                <div class="ai-call-wave"></div>
+                <div class="ai-call-wave wave-2"></div>
+                <div class="ai-call-wave wave-3"></div>
+                <div class="ai-call-avatar"><i class="fas fa-user-astronaut"></i></div>
+            </div>
+            <div class="ai-call-title">M Nas Engineer AI</div>
+            <div id="aiCallStatus" class="ai-call-status">
+                <span style="width:8px;height:8px;background:#34D399;border-radius:50%;display:inline-block;"></span>
+                Connected • Listening...
+            </div>
+            <div id="aiCallTimer" class="ai-call-timer">00:00</div>
+            <div class="ai-visualizer" id="aiVisualizer">
+                <div class="ai-viz-bar"></div><div class="ai-viz-bar"></div><div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div><div class="ai-viz-bar"></div><div class="ai-viz-bar"></div>
+                <div class="ai-viz-bar"></div><div class="ai-viz-bar"></div>
+            </div>
+            <div id="aiCallLiveSpeech" class="ai-call-live-speech">"Hello! How can I assist you today?"</div>
+            <div class="ai-call-controls">
+                <button id="aiCallMuteMicBtn" class="ai-call-btn"><i class="fas fa-microphone"></i></button>
+                <button id="aiCallEndBtn" class="ai-call-btn end-call"><i class="fas fa-phone-slash"></i></button>
+                <button id="aiCallSwitchChatBtn" class="ai-call-btn"><i class="fas fa-comment-dots"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

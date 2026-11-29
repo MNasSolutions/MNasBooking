@@ -1,0 +1,20 @@
+{
+  "name": "M Nas Solutions Admin",
+  "short_name": "MNas Admin",
+  "description": "Super Admin Dashboard for M Nas Solutions",
+  "start_url": "/Booking/admin/dashboard.php",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "../icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "../icon-512.svg", "sizes": "512x512", "type": "image/svg+xml" },
+    { "src": "../logo.png",     "sizes": "any",     "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Bookings",    "url": "/Booking/admin/manage_bookings.php", "icons": [{"src":"../logo.png","sizes":"96x96"}] },
+    { "name": "Inbox",       "url": "/Booking/admin/contacts.php",        "icons": [{"src":"../logo.png","sizes":"96x96"}] },
+    { "name": "Edit Website","url": "/Booking/admin/edit_content.php",    "icons": [{"src":"../logo.png","sizes":"96x96"}] }
+  ]
+}
