@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#111827">
+<title>Super Admin | M Nas Solutions</title>
+<link rel="icon" href="/logo.png"><link rel="stylesheet" href="/admin/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <img src="/logo.png" alt="M Nas Solutions" class="logo">
+    <div class="eyebrow">SECURE ADMINISTRATION</div><h1>Super Admin Login</h1>
+    <p>Sign in to manage M Nas Solutions bookings and enquiries.</p>
+    <label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required placeholder="Admin email">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your secure password">
+    <button id="loginButton" type="submit"><i class="fa-solid fa-lock"></i> Sign in securely</button>
+    <div id="loginError" class="error" role="alert"></div>
+    <a class="back-link" href="/">← Back to website</a>
+  </form>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar"><div class="brand"><img src="/logo.png" alt=""><span>M Nas Solutions<small>SUPER ADMIN</small></span></div>
+    <nav><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i> Overview</a><a href="#bookings"><i class="fa-solid fa-calendar-check"></i> Bookings</a><a href="#messages"><i class="fa-solid fa-inbox"></i> Messages</a></nav>
+    <button id="logoutButton" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
+  </aside>
+  <main class="main"><header><div><span class="eyebrow">CONTROL CENTER</span><h1>Dashboard</h1><p id="welcome">Welcome, Super Admin</p></div><button id="refreshButton" class="refresh"><i class="fa-solid fa-rotate"></i> Refresh</button></header>
+    <div id="appError" class="error"></div>
+    <section id="overview" class="stats">
+      <article><span>Total bookings</span><strong id="total">—</strong></article><article><span>Pending</span><strong id="pending">—</strong></article><article><span>Confirmed</span><strong id="confirmed">—</strong></article><article><span>Cancelled</span><strong id="cancelled">—</strong></article><article><span>Messages</span><strong id="messagesCount">—</strong></article>
+    </section>
+    <section id="bookings" class="panel"><div class="panel-head"><div><h2>Recent bookings</h2><p>Review appointments and update their status.</p></div><span id="bookingCount" class="count">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Date & time</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingRows"><tr><td colspan="6">Loading bookings…</td></tr></tbody></table></div></section>
+    <section id="messages" class="panel"><div class="panel-head"><div><h2>Contact messages</h2><p>Latest enquiries received from your website.</p></div><span id="messageCount" class="count">0 records</span></div><div id="messageList" class="message-list">Loading messages…</div></section>
+    <footer>M Nas Solutions · Booking Management</footer>
+  </main>
+</div>
+<script src="/admin/admin.js" defer></script>
+</body></html>
