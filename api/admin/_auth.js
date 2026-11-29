@@ -8,7 +8,7 @@ function sign(value) {
 }
 function cookieValue(req) {
   const raw = req.headers.cookie || "";
-  const match = raw.match(/(?:^|;\\s*)mnas_admin=([^;]+)/);
+  const match = raw.match(/(?:^|;\s*)mnas_admin=([^;]+)/);
   return match ? decodeURIComponent(match[1]) : "";
 }
 function issueCookie(email) {
@@ -46,7 +46,7 @@ async function supabase(path, options = {}) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("Supabase environment variables are missing in Vercel.");
-  const response = await fetch(url.replace(/\\/$/, "") + "/rest/v1/" + path, {
+  const response = await fetch(url.replace(/\/$/, "") + "/rest/v1/" + path, {
     ...options,
     headers: {
       apikey: key,
