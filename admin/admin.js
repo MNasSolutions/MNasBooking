@@ -1,9 +1,11 @@
 const $=id=>document.getElementById(id);
+
 let dashboardData={bookings:[],messages:[],stats:{}};
 async function request(url,options={}){const r=await fetch(url,{credentials:"same-origin",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"Request failed ("+r.status+")");return d}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function niceDate(v,t){if(!v)return "—";const d=new Date((t&&String(v).length===10)?v+"T00:00:00":v);return isNaN(d)?esc(v):d.toLocaleString()}
 function setPage(name){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));const p=$("page-"+name);if(p)p.classList.remove("hidden");document.querySelectorAll(".nav-link[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===name));const titles={dashboard:"Dashboard",bookings:"Bookings",inbox:"Inbox",editor:"Edit Website",services:"Services Manager",contact:"Contact Info",account:"My Account"};$("pageTitle").textContent=titles[name]||"Dashboard";history.replaceState(null,"","#"+name)}
+function applyAdminTheme(theme){document.body.classList.toggle("dark-theme",theme==="dark");const b=$("themeToggle");if(b){b.innerHTML=theme==="dark"?'<i class="fa-solid fa-sun"></i><span>Light mode</span>':'<i class="fa-solid fa-moon"></i><span>Dark mode</span>';}localStorage.setItem("mnas-admin-theme",theme)}
 function showApp(email){$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("welcome").textContent="Welcome back, "+email;$("adminEmail").textContent=email;load();setPage(location.hash.slice(1)||"dashboard")}
 function showLogin(){$("appView").classList.add("hidden");$("loginView").classList.remove("hidden")}
 function bookingRows(items){return items.length?items.map(b=>'<tr><td><b>'+esc(b.name)+'</b><div class="muted">'+esc(b.email)+'</div></td><td>'+esc(b.service)+'</td><td>'+niceDate(b.booking_date,true)+'<div class="muted">'+esc(b.booking_time)+'</div></td><td>'+esc(b.phone)+'</td><td><span class="status '+esc((b.status||"Pending").toLowerCase())+'">'+esc(b.status||"Pending")+'</span></td><td><select class="action" data-booking="'+esc(b.id)+'"><option value="">Change status</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option></select></td></tr>').join(""):'<tr><td colspan="6">No appointments found.</td></tr>'}
@@ -22,3 +24,4 @@ $("serviceForm").addEventListener("submit",e=>{e.preventDefault();alert("Service
 $("contactForm").innerHTML='<div class="feature-note"><b>Contact details editor</b><p>This section is ready for the Supabase connection. Existing phone, WhatsApp, email, address and business-hours values will be loaded after the site_content schema is verified.</p></div>';
 $("clearService").addEventListener("click",()=>{$("serviceForm").reset();$("serviceId").value=""});
 (async()=>{try{const s=await request("/api/admin/session");if(s.authenticated)showApp(s.email)}catch{}})();
+document.addEventListener("DOMContentLoaded",()=>{applyAdminTheme(localStorage.getItem("mnas-admin-theme")||"dark");$("themeToggle")?.addEventListener("click",()=>applyAdminTheme(document.body.classList.contains("dark-theme")?"light":"dark"));});
