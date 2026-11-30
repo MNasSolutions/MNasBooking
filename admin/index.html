@@ -19,7 +19,7 @@
 <input type="hidden" id="productId">
 <label>Product name<input id="productName" maxlength="120" required placeholder="e.g. M Nas Rechargeable Light"></label>
 <label>Category<select id="productCategory"><option>Rechargeable Lights</option><option>Power Banks</option><option>Robotics</option><option>Electronics</option><option>Solar Generators</option><option>Other Products</option></select></label>
-<label>Price (optional)<input id="productPrice" maxlength="60" placeholder="e.g. ₦4,000"></label>
+<label>Price in Nigerian Naira (optional)<input id="productPrice" inputmode="decimal" maxlength="24" placeholder="e.g. 4000"><small>Enter the amount in naira. The website will display the ₦ sign automatically.</small></label>
 <label>Description<textarea id="productDescription" rows="3" maxlength="1200" placeholder="Describe the product and its features"></textarea></label>
 <div class="media-upload-grid">
 <label>Product image<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPG, PNG, WEBP or GIF · maximum 8 MB</small><img id="productImagePreview" class="product-preview hidden" alt="Selected product image preview"></label>
