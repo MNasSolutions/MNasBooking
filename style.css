@@ -2012,3 +2012,78 @@ button,input,select,textarea{max-width:100%}
  .footer-contacts a{overflow-wrap:anywhere}
  .form-group input,.form-group select,.form-group textarea{font-size:16px}
 }
+
+
+/* Mobile navigation drawer: reliable full-height layout on phones */
+@media (max-width: 992px) {
+  .navbar { z-index: 1200; }
+  .nav-container { position: relative; }
+  .nav-links,
+  body.dark-mode .nav-links {
+    position: fixed !important;
+    top: var(--nav-height) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: min(340px, 88vw) !important;
+    max-width: 88vw !important;
+    height: calc(100vh - var(--nav-height)) !important;
+    height: calc(100dvh - var(--nav-height)) !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0.35rem !important;
+    margin: 0 !important;
+    padding: 1.25rem 1.25rem 2rem !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: var(--bg-main, #0b1120) !important;
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    z-index: 1201 !important;
+    transform: translateX(105%) !important;
+    visibility: hidden;
+    transition: transform .28s ease, visibility .28s ease;
+  }
+  .nav-links.active {
+    transform: translateX(0) !important;
+    visibility: visible;
+  }
+  .nav-links li {
+    display: block !important;
+    flex: 0 0 auto;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .nav-links li a,
+  .nav-links li button {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: .75rem .85rem !important;
+    border-radius: 10px;
+    text-align: left;
+  }
+  .nav-links .btn-primary {
+    justify-content: center;
+    margin-top: .5rem;
+  }
+  .menu-backdrop {
+    z-index: 1199;
+    top: var(--nav-height);
+  }
+  .menu-backdrop.active { display: block; }
+  .nav-actions-mobile { position: relative; z-index: 1202; }
+}
+@media (max-width: 420px) {
+  .nav-container { padding-left: .75rem !important; padding-right: .75rem !important; }
+  .logo-wrapper { gap: .45rem; }
+  .logo-img { width: 44px !important; height: 44px !important; }
+  .logo { font-size: .95rem !important; white-space: nowrap; }
+  .nav-actions-mobile { gap: .35rem; }
+  .menu-toggle { padding: .45rem !important; }
+}
