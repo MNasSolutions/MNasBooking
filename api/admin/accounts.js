@@ -6,7 +6,7 @@ module.exports=async(req,res)=>{
   if(req.method==="GET"){const rows=await supabase("admin_accounts?select=id,email,role,permissions,is_active,created_at&order=created_at.asc");return json(res,200,{admins:rows||[]})}
   if(req.method==="POST"){
    const email=String(req.body?.email||"").trim().toLowerCase(),password=String(req.body?.password||""),role=String(req.body?.role||"admin"),permissions=Array.isArray(req.body?.permissions)?req.body.permissions:[];
-   if(!/^\\S+@\\S+\\.\\S+$/.test(email))return json(res,400,{error:"Enter a valid email address."});
+   if(!/^\S+@\S+\.\S+$/.test(email))return json(res,400,{error:"Enter a valid email address."});
    if(password.length<12)return json(res,400,{error:"Use a password with at least 12 characters."});
    if(role!=="admin")return json(res,400,{error:"Only the Super Admin can hold the Super Admin role."});
    const allowed=["dashboard","bookings_view","bookings_manage","inbox_view","inbox_manage","website_manage","services_manage"];
@@ -25,7 +25,7 @@ module.exports=async(req,res)=>{
    if(permissions.some(p=>!allowed.includes(p)))return json(res,400,{error:"Invalid permission selected."});
    const patch={permissions,is_active:req.body?.is_active!==false};
    if(req.body?.password){if(String(req.body.password).length<12)return json(res,400,{error:"New password must be at least 12 characters."});patch.password_hash=await hashPassword(req.body.password)}
-   if(req.body?.email){const email=String(req.body.email).trim().toLowerCase();if(!/^\\S+@\\S+\\.\\S+$/.test(email))return json(res,400,{error:"Enter a valid email address."});patch.email=email}
+   if(req.body?.email){const email=String(req.body.email).trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return json(res,400,{error:"Enter a valid email address."});patch.email=email}
    const rows=await supabase("admin_accounts?id=eq."+encodeURIComponent(id)+"&select=id,email,role,permissions,is_active",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(patch)});
    return json(res,200,{ok:true,admin:rows?.[0]});
   }
