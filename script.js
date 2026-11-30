@@ -564,9 +564,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return "Hello there! Welcome to M Nas Solutions. How can I assist you today? You can ask about our diagnostics, repair capabilities, booking an appointment, or start a live voice call with me!";
         }
 
-        // 11. Super Admin
+        // Admin account access is private and is not disclosed by the public assistant.
         if (query.includes('admin') || query.includes('dashboard') || query.includes('portal') || query.includes('login')) {
-            return "To access the Super Admin Portal to manage bookings and edit site content, visit /admin/login.php. There is a One-Click Admin Access button available for immediate entry!";
+            return "I can help you with M Nas Solutions services, appointments, products, and customer support. For assistance with any of these, please tell me what you need.";
         }
 
         // Default conversational answer
@@ -868,72 +868,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
-    // 11. SECRET LOGO TAP — Tap logo 5× quickly to access Admin Portal
-    // =========================================================================
-    const logoTapAdmin = document.getElementById('logoTapAdmin');
-    if (logoTapAdmin) {
-        let tapCount = 0;
-        let tapTimer = null;
+    // Admin access is not exposed through public-page logo gestures.
 
-        // Show a subtle floating toast counter
-        function showTapHint(remaining) {
-            let hintEl = document.getElementById('adminTapHint');
-            if (!hintEl) {
-                hintEl = document.createElement('div');
-                hintEl.id = 'adminTapHint';
-                hintEl.style.cssText = `
-                    position: fixed; bottom: 1.5rem; left: 50%;
-                    transform: translateX(-50%) translateY(60px);
-                    background: rgba(79,70,229,0.92); color: white;
-                    padding: 0.6rem 1.4rem; border-radius: 9999px;
-                    font-size: 0.85rem; font-weight: 700; z-index: 9999;
-                    transition: transform 0.3s ease; pointer-events: none;
-                    box-shadow: 0 6px 20px rgba(79,70,229,0.4);
-                    white-space: nowrap;
-                `;
-                document.body.appendChild(hintEl);
-                setTimeout(() => hintEl.style.transform = 'translateX(-50%) translateY(0)', 20);
-            }
-            if (remaining > 0) {
-                hintEl.innerHTML = `<i class="fas fa-fingerprint"></i> Tap logo ${remaining} more time${remaining !== 1 ? 's' : ''} for Admin access`;
-            } else {
-                hintEl.innerHTML = `<i class="fas fa-shield-halved"></i> Redirecting to Admin Portal…`;
-            }
-        }
-
-        function hideTapHint() {
-            const el = document.getElementById('adminTapHint');
-            if (el) {
-                el.style.transform = 'translateX(-50%) translateY(60px)';
-                setTimeout(() => el.remove(), 350);
-            }
-        }
-
-        logoTapAdmin.addEventListener('click', () => {
-            tapCount++;
-            logoTapAdmin.classList.add('admin-tap-hint');
-            setTimeout(() => logoTapAdmin.classList.remove('admin-tap-hint'), 350);
-
-            if (tapCount < 5) {
-                showTapHint(5 - tapCount);
-                clearTimeout(tapTimer);
-                tapTimer = setTimeout(() => {
-                    tapCount = 0;
-                    hideTapHint();
-                }, 3000);
-            } else {
-                tapCount = 0;
-                clearTimeout(tapTimer);
-                showTapHint(0);
-                setTimeout(() => {
-                    hideTapHint();
-                    window.location.href = 'admin/login.php';
-                }, 700);
-            }
-        });
-    }
-
-    // =========================================================================
     // 12. NOTIFICATION BELL — toggle dropdown & status lookup
     // =========================================================================
     const notifBellBtn        = document.getElementById('notifBellBtn');
