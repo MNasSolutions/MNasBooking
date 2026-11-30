@@ -1,4 +1,4 @@
-const { json, supabase } = require("./admin/_auth");
+const { json, supabase } = require("../lib/admin-auth");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return json(res, 405, { status: "error", message: "Method not allowed." });
