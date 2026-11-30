@@ -5,7 +5,7 @@ module.exports=async(req,res)=>{
  try{
   if(req.method==="GET"){const rows=await supabase("admin_accounts?select=id,email,role,permissions,is_active,created_at&order=created_at.asc");return json(res,200,{admins:rows||[]})}
   if(req.method==="POST"){
-   const email=String(req.body?.email||"").trim().toLowerCase(),password=String(req.body?.password||""),role=String(req.body?.role||"admin"),permissions=Array.isArray(req.body?.permissions)?req.body.permissions:[];
+   const email=String(req.body?.email||"").trim().toLowerCase(),password=String(req.body?.password||""),role=String(req.body?.role||"admin"),permissions=Array.from(new Set(["dashboard",...(Array.isArray(req.body?.permissions)?req.body.permissions:[])]));
    if(!/^\S+@\S+\.\S+$/.test(email))return json(res,400,{error:"Enter a valid email address."});
    if(password.length<12)return json(res,400,{error:"Use a password with at least 12 characters."});
    if(role!=="admin")return json(res,400,{error:"Only the Super Admin can hold the Super Admin role."});
