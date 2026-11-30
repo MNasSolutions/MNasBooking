@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Only attempt fetch if running over HTTP/HTTPS
             if (window.location.protocol.startsWith('http')) {
-                fetch('save_booking.php', {
+                fetch('/api/bookings', {
                     method: 'POST',
                     body: formData,
                     headers: {
