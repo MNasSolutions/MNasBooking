@@ -214,8 +214,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.location.protocol.startsWith('http')) {
                 fetch('/api/bookings', {
                     method: 'POST',
-                    body: formData,
+                    body: JSON.stringify(Object.fromEntries(formData.entries())),
                     headers: {
+                        'Content-Type': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest',
                         'Accept': 'application/json'
                     }
@@ -231,8 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     })
                     .catch(() => {
-                        // Safe local storage fallback without downloading file
-                        saveBookingLocally(formData, name, service, date);
+                        showToast('Booking Failed', 'Your booking could not reach the server. Please check your connection and try again.', 'error');
                     })
                     .finally(() => {
                         if (bookingSubmitBtn) {
