@@ -9,6 +9,8 @@ module.exports=async(req,res)=>{
   let a=rows&&rows[0];
   if(a){if(!a.is_active||!await checkPassword(password,a.password_hash))return json(res,401,{error:"Email or password is incorrect."})}
   else{
+   const existing=await supabase("admin_accounts?select=id&limit=1");
+   if(existing&&existing.length)return json(res,401,{error:"Email or password is incorrect."});
    const rootEmail=String(process.env.ADMIN_EMAIL||"").trim().toLowerCase(),rootPassword=process.env.ADMIN_PASSWORD||"";
    if(email!==rootEmail||password!==rootPassword||!rootEmail||!rootPassword||!process.env.ADMIN_SESSION_SECRET)return json(res,401,{error:"Email or password is incorrect."});
    const password_hash=await hashPassword(password);
