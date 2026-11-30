@@ -89,25 +89,25 @@
     <header class="hero">
         <div class="hero-content">
             <div class="hero-badge">
-                <i class="fas fa-award"></i> Premier Technical & Engineering Services
+                <i class="fas fa-award"></i> <span data-content="hero_badge">Premier Technical & Engineering Services</span>
             </div>
-            <h1>Expert Solutions for Your Digital World</h1>
-            <p>From micro-soldering and motherboard repair to enterprise IT infrastructure, we deliver the precision
+            <h1 data-content="hero_title">Expert Solutions for Your Digital World</h1>
+            <p data-content="hero_desc">From micro-soldering and motherboard repair to enterprise IT infrastructure, we deliver the precision
                 expertise you need to succeed.</p>
             <div class="hero-btns">
-                <a href="#book" class="btn-primary"><i class="fas fa-calendar-plus"></i> Schedule a Service</a>
-                <a href="services.html" class="btn-secondary">Explore Services <i class="fas fa-arrow-right"></i></a>
+                <a href="#book" class="btn-primary"><i class="fas fa-calendar-plus"></i> <span data-content="hero_btn_book">Schedule a Service</span></a>
+                <a href="services.html" class="btn-secondary"><span data-content="hero_btn_explore">Explore Services</span> <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </header>
 
     <section class="section">
         <div class="section-header">
-            <h2>Our Core Services</h2>
-            <p>Specialized high-grade technical solutions engineered for individuals, creators, and modern businesses.
+            <h2 data-content="services_title">Our Core Services</h2>
+            <p data-content="services_p">Specialized high-grade technical solutions engineered for individuals, creators, and modern businesses.
             </p>
         </div>
-        <div class="grid">
+        <div class="grid" id="homeServiceGrid">
             <div class="card">
                 <div class="icon-box"><i class="fas fa-microchip"></i></div>
                 <h3>Electronics Repair</h3>
@@ -145,19 +145,19 @@
 
         <div class="stats-banner">
             <div class="stat-item">
-                <div class="stat-num">1,200+</div>
+                <div class="stat-num" data-content="stat_devices">1,200+</div>
                 <div class="stat-label">Devices Repaired</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">99.4%</div>
+                <div class="stat-num" data-content="stat_rate">99.4%</div>
                 <div class="stat-label">Satisfaction Rate</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">6+</div>
+                <div class="stat-num" data-content="stat_years">6+</div>
                 <div class="stat-label">Years of Excellence</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">24/7</div>
+                <div class="stat-num" data-content="stat_support">24/7</div>
                 <div class="stat-label">Technical Support</div>
             </div>
         </div>
@@ -165,8 +165,8 @@
 
     <section id="book" class="section booking-section">
         <div class="section-header">
-            <h2>Book Your Session</h2>
-            <p>Schedule your diagnostic or repair appointment in seconds. Our certified technicians are ready to help.
+            <h2 data-content="booking_title">Book Your Session</h2>
+            <p data-content="booking_desc">Schedule your diagnostic or repair appointment in seconds. Our certified technicians are ready to help.
             </p>
         </div>
         <div class="booking-wrapper">
