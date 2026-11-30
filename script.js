@@ -1136,6 +1136,28 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(() => {});
     }, 60000);
 
+
+    // Public product gallery (published items only)
+    const productGrid = document.getElementById('publicProductGrid');
+    if (productGrid) {
+        fetch('/api/products', { headers: { 'Accept': 'application/json' } })
+            .then(r => { if (!r.ok) throw new Error('Products unavailable'); return r.json(); })
+            .then(data => {
+                const products = Array.isArray(data.products) ? data.products : [];
+                if (!products.length) { productGrid.innerHTML = '<p class="products-loading">New products will be displayed here soon.</p>'; return; }
+                productGrid.innerHTML = products.map(p => {
+                    const name = String(p.name || 'Product').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const desc = String(p.description || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const category = String(p.category || 'Product').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const price = String(p.price || 'Contact for price').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const media = p.image_url ? '<img src="'+p.image_url+'" alt="'+name+'" loading="lazy">' : '<div class="public-product-placeholder"><i class="fas fa-box-open"></i></div>';
+                    const video = p.video_url ? '<video controls preload="metadata" playsinline src="'+p.video_url+'"></video>' : '';
+                    return '<article class="public-product-card"><div class="public-product-image">'+media+'</div><div class="public-product-copy"><span class="public-product-category">'+category+'</span><h3>'+name+'</h3><p>'+desc+'</p><strong>'+price+'</strong><div class="public-product-actions"><a href="https://wa.me/2347069036157?text='+encodeURIComponent('Hello M Nas Solutions, I am interested in '+p.name)+ '" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Enquire on WhatsApp</a></div>'+video+'</div></article>';
+                }).join('');
+            })
+            .catch(() => { productGrid.innerHTML = '<p class="products-loading">Products could not be loaded right now. Please try again later.</p>'; });
+    }
+
     // =========================================================================
     // 13. DYNAMIC CONTENT HYDRATION FROM SUPABASE
     // =========================================================================
