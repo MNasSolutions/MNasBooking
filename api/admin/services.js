@@ -3,7 +3,24 @@ module.exports = async (req, res) => {
   if (!verify(req)) return json(res, 401, { error: "Please sign in again." });
   try {
     if (req.method === "GET") {
-      const services = await supabase("site_services?select=id,name,icon,description,features,in_booking&order=id.asc");
+      let services = await supabase("site_services?select=id,name,icon,description,features,in_booking&order=id.asc");
+      if (!services || !services.length) {
+        const seed = require("../../site_data.json").services || [];
+        if (seed.length) {
+          await supabase("site_services?select=id,name,icon,description,features,in_booking", {
+            method: "POST",
+            headers: { Prefer: "return=representation" },
+            body: JSON.stringify(seed.map(item => ({
+              name: item.name,
+              icon: item.icon || "fas fa-microchip",
+              description: item.description || "",
+              features: Array.isArray(item.features) ? item.features.join("|") : String(item.features || ""),
+              in_booking: Boolean(Number(item.in_booking))
+            })))
+          });
+          services = await supabase("site_services?select=id,name,icon,description,features,in_booking&order=id.asc");
+        }
+      }
       return json(res, 200, { services: services || [] });
     }
     if (req.method === "POST" || req.method === "PATCH") {
