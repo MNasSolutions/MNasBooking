@@ -1,7 +1,8 @@
 const {issueCookie,setCookie,json,supabase,hashPassword,checkPassword}=require("./_auth");
 module.exports=async(req,res)=>{
  if(req.method!=="POST")return json(res,405,{error:"Method not allowed."});
- const email=String(req.body?.email||"").trim().toLowerCase(),password=String(req.body?.password||"");\n if(!process.env.ADMIN_SESSION_SECRET)return json(res,503,{error:"ADMIN_SESSION_SECRET is missing from Vercel Environment Variables."});
+ const email=String(req.body?.email||"").trim().toLowerCase(),password=String(req.body?.password||"");
+ if(!process.env.ADMIN_SESSION_SECRET)return json(res,503,{error:"ADMIN_SESSION_SECRET is missing from Vercel Environment Variables."});
  if(!email||!password)return json(res,400,{error:"Enter your email and password."});
  try{
   let rows=await supabase("admin_accounts?select=id,email,password_hash,role,permissions,is_active&email=eq."+encodeURIComponent(email)+"&limit=1");
