@@ -33,3 +33,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .dark-theme .editor-field input,.dark-theme .editor-field textarea{background:#101b31;border-color:#354565;color:#f2f5ff}
 #serviceRows button{margin:2px}
 @media(max-width:700px){#contentFields,#contactForm{grid-template-columns:1fr}#contentFields .editor-field:has(textarea),#contactForm .editor-field:has(textarea){grid-column:auto}#contactForm{padding:14px}.top-actions .theme-switch span{display:none}.top-actions .theme-switch{padding:10px}}
+
+/* Customer messaging composer */
+.message-composer{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.message-composer label:nth-of-type(3){grid-column:1/-1}
+.message-composer textarea{min-height:112px;resize:vertical}
+.message-actions{display:flex;gap:10px;flex-wrap:wrap}
+.message-actions button{min-height:42px}
+@media(max-width:700px){.message-composer{grid-template-columns:1fr}.message-composer label:nth-of-type(3){grid-column:auto}.message-actions{display:grid;grid-template-columns:1fr 1fr}.message-actions button{justify-content:center}.login-card{padding:25px 20px}.topbar h2{font-size:17px}.topbar p{font-size:10px}.top-actions .avatar{display:none}.nav-link{min-width:0;overflow-wrap:anywhere}.panel-head{gap:10px;align-items:flex-start}.panel-head h2{line-height:1.35}.form-grid{padding:14px}.page-heading h1{font-size:21px}.stats article{min-width:0}.stats span{line-height:1.4}}
+@media(max-width:380px){.sidebar nav{grid-template-columns:1fr}.sidebar-foot{align-items:stretch}.admin-chip{min-width:0}.top-actions a{display:none}.stats{grid-template-columns:1fr 1fr}.stats article{padding:11px}.message-actions{grid-template-columns:1fr}}
