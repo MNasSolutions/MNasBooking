@@ -1,21 +1,19 @@
-const crypto = require("crypto");
-const { issueCookie, setCookie, json } = require("./_auth");
-function equal(a, b) {
-  const x = Buffer.from(String(a));
-  const y = Buffer.from(String(b));
-  return x.length === y.length && crypto.timingSafeEqual(x, y);
-}
-module.exports = async (req, res) => {
-  if (req.method !== "POST") return json(res, 405, { error: "Method not allowed." });
-  const { email = "", password = "" } = req.body || {};
-  const adminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || "";
-  if (!process.env.ADMIN_SESSION_SECRET || !adminEmail || !adminPassword) {
-    return json(res, 503, { error: "Admin login is not configured. Add ADMIN_EMAIL, ADMIN_PASSWORD and ADMIN_SESSION_SECRET in Vercel." });
+const {issueCookie,setCookie,json,supabase,hashPassword,checkPassword}=require("./_auth");
+module.exports=async(req,res)=>{
+ if(req.method!=="POST")return json(res,405,{error:"Method not allowed."});
+ const email=String(req.body?.email||"").trim().toLowerCase(),password=String(req.body?.password||"");
+ if(!email||!password)return json(res,400,{error:"Enter your email and password."});
+ try{
+  let rows=await supabase("admin_accounts?select=id,email,password_hash,role,permissions,is_active&email=eq."+encodeURIComponent(email)+"&limit=1");
+  let a=rows&&rows[0];
+  if(a){if(!a.is_active||!await checkPassword(password,a.password_hash))return json(res,401,{error:"Email or password is incorrect."})}
+  else{
+   const rootEmail=String(process.env.ADMIN_EMAIL||"").trim().toLowerCase(),rootPassword=process.env.ADMIN_PASSWORD||"";
+   if(email!==rootEmail||password!==rootPassword||!rootEmail||!rootPassword||!process.env.ADMIN_SESSION_SECRET)return json(res,401,{error:"Email or password is incorrect."});
+   const password_hash=await hashPassword(password);
+   const made=await supabase("admin_accounts?select=id,email,role,permissions,is_active",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({email,password_hash,role:"super_admin",permissions:[],is_active:true})});
+   a=made&&made[0];if(!a)throw new Error("Could not create the initial Super Admin account. Check the database migration.");
   }
-  if (!equal(String(email).trim().toLowerCase(), adminEmail) || !equal(String(password), adminPassword)) {
-    return json(res, 401, { error: "Email or password is incorrect." });
-  }
-  setCookie(res, issueCookie(adminEmail));
-  return json(res, 200, { ok: true, email: adminEmail });
+  setCookie(res,issueCookie(a));return json(res,200,{ok:true,email:a.email,role:a.role});
+ }catch(e){return json(res,500,{error:e.message||"Could not sign in."})}
 };
