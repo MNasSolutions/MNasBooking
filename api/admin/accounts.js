@@ -21,7 +21,7 @@ module.exports=async(req,res)=>{
    if(!target)return json(res,404,{error:"Administrator not found."});
    if(target.role==="super_admin")return json(res,403,{error:"The Super Admin account cannot be changed here."});
    const allowed=["dashboard","bookings_view","bookings_manage","inbox_view","inbox_manage","website_manage","services_manage"];
-   const permissions=Array.isArray(req.body?.permissions)?req.body.permissions:[];
+   const permissions=Array.from(new Set(["dashboard",...(Array.isArray(req.body?.permissions)?req.body.permissions:[])]));
    if(permissions.some(p=>!allowed.includes(p)))return json(res,400,{error:"Invalid permission selected."});
    const patch={permissions,is_active:req.body?.is_active!==false};
    if(req.body?.password){if(String(req.body.password).length<12)return json(res,400,{error:"New password must be at least 12 characters."});patch.password_hash=await hashPassword(req.body.password)}
