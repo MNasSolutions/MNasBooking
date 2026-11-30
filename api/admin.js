@@ -9,6 +9,7 @@ const routes = {
   services: require("../lib/admin/services"),
   session: require("../lib/admin/session"),
   "site-content": require("../lib/admin/site-content"),
+  products: require("../lib/admin/products"),
   "update-booking": require("../lib/admin/update-booking"),
   "update-message": require("../lib/admin/update-message")
 };
