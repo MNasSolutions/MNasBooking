@@ -56,6 +56,25 @@ function editService(id){const s=serviceData.find(x=>String(x.id)===String(id));
 function exportBookings(){const rows=[["Customer","Email","Phone","Service","Date","Time","Status"],...dashboardData.bookings.map(b=>[b.name,b.email,b.phone,b.service,b.booking_date,b.booking_time,b.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="m-nas-bookings.csv";a.click();URL.revokeObjectURL(a.href)}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginButton");b.disabled=true;b.textContent="Signing in…";$("loginError").textContent="";try{const d=await request("/api/admin/login",{method:"POST",body:JSON.stringify({email:$("email").value,password:$("password").value})});showApp(d.email,d.role||"admin",d.permissions||[])}catch(e){$("loginError").textContent=e.message}finally{b.disabled=false;b.textContent="Sign in securely"}});
 document.querySelectorAll(".nav-link[data-page], [data-goto]").forEach(x=>x.addEventListener("click",()=>setPage(x.dataset.page||x.dataset.goto)));
+
+const adminMenuToggle=$("adminMenuToggle");
+if(adminMenuToggle){
+ adminMenuToggle.addEventListener("click",()=>{
+  const opened=document.querySelector(".sidebar").classList.toggle("admin-nav-open");
+  adminMenuToggle.setAttribute("aria-expanded",String(opened));
+  adminMenuToggle.setAttribute("aria-label",opened?"Close admin navigation":"Open admin navigation");
+  adminMenuToggle.innerHTML=opened?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+ });
+ document.querySelectorAll(".nav-link[data-page]").forEach(link=>link.addEventListener("click",()=>{
+  if(window.matchMedia("(max-width: 760px)").matches){
+   document.querySelector(".sidebar").classList.remove("admin-nav-open");
+   adminMenuToggle.setAttribute("aria-expanded","false");
+   adminMenuToggle.setAttribute("aria-label","Open admin navigation");
+   adminMenuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+  }
+ }));
+}
+
 document.querySelectorAll("[data-tab]").forEach(x=>x.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(y=>y.classList.toggle("active",y===x));loadContentTab(x.dataset.tab)}));
 $("contentForm").addEventListener("submit",async e=>{e.preventDefault();const content={};new FormData(e.currentTarget).forEach((v,k)=>content[k]=String(v));try{const d=await request("/api/admin/site-content",{method:"PUT",body:JSON.stringify({content})});notify("Saved "+d.saved+" website fields to Supabase.")}catch(err){notify(err.message,true)}});
 $("contactForm").addEventListener("submit",async e=>{e.preventDefault();const content={};new FormData(e.currentTarget).forEach((v,k)=>content[k]=String(v));try{const d=await request("/api/admin/site-content",{method:"PUT",body:JSON.stringify({content})});notify("Saved "+d.saved+" contact fields to Supabase.")}catch(err){notify(err.message,true)}});
