@@ -352,11 +352,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     const serviceSelect = document.getElementById('service');
     if (serviceSelect) {
-        fetch('site_data.json')
+        fetch('/api/site-content')
             .then(res => res.json())
             .then(data => {
                 if (data && data.content && data.content.booking_services) {
-                    const services = data.content.booking_services.split(',').map(s => s.trim()).filter(Boolean);
+                    const services = Array.isArray(data.services) && data.services.length ? data.services.filter(s => Number(s.in_booking) === 1).map(s => s.name) : data.content.booking_services.split(',').map(s => s.trim()).filter(Boolean);
                     if (services.length > 0) {
                         const currentVal = serviceSelect.value;
                         serviceSelect.innerHTML = '<option value="">Select a service</option>';
@@ -1098,11 +1098,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 60000);
 
     // =========================================================================
-    // 13. DYNAMIC CONTENT HYDRATION FROM site_data.json
+    // 13. DYNAMIC CONTENT HYDRATION FROM SUPABASE
     // =========================================================================
     if (window.location.protocol.startsWith('http') || window.location.protocol === 'file:') {
-        const jsonUrl = window.location.protocol.startsWith('http') ? 'site_data.json' : '../site_data.json';
-        fetch(jsonUrl.includes('admin') ? '../site_data.json' : 'site_data.json')
+        fetch('/api/site-content')
             .then(r => r.json())
             .then(data => {
                 if (!data || !data.content) return;
