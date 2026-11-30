@@ -1149,9 +1149,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     const name = String(p.name || 'Product').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
                     const desc = String(p.description || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
                     const category = String(p.category || 'Product').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-                    const price = String(p.price || 'Contact for price').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const rawPrice = String(p.price || ""); 
+                    const numericPrice = Number(rawPrice.replace(/[^0-9.-]/g, ""));
+                    const price = rawPrice ? (Number.isFinite(numericPrice) && numericPrice > 0 ? new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 2 }).format(numericPrice) : rawPrice) : "Price on request";
                     const media = p.image_url ? '<img src="'+p.image_url+'" alt="'+name+'" loading="lazy">' : '<div class="public-product-placeholder"><i class="fas fa-box-open"></i></div>';
-                    const video = p.video_url ? '<video controls preload="metadata" playsinline src="'+p.video_url+'"></video>' : '';
+                    const video = p.video_url ? '<div class="public-product-video"><strong>Product video</strong><video controls preload="metadata" playsinline src="'+p.video_url+'"></video></div>' : '';
                     return '<article class="public-product-card"><div class="public-product-image">'+media+'</div><div class="public-product-copy"><span class="public-product-category">'+category+'</span><h3>'+name+'</h3><p>'+desc+'</p><strong>'+price+'</strong><div class="public-product-actions"><a href="https://wa.me/2347069036157?text='+encodeURIComponent('Hello M Nas Solutions, I am interested in '+p.name)+ '" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Enquire on WhatsApp</a></div>'+video+'</div></article>';
                 }).join('');
             })
