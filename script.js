@@ -293,11 +293,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (window.location.protocol.startsWith('http')) {
-                fetch('save_contact.php', {
+                fetch('/api/contact', {
                     method: 'POST',
-                    body: formData,
+                    body: JSON.stringify(Object.fromEntries(formData.entries())),
                     headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
+                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     }
                 })
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     })
                     .catch(() => {
-                        saveContactLocally(formData, name);
+                        showToast('Message Not Sent', 'The server could not save your message. Please try again when your connection is available.', 'error');
                     })
                     .finally(() => {
                         if (contactSubmitBtn) {
