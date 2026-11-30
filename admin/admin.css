@@ -42,3 +42,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .message-actions button{min-height:42px}
 @media(max-width:700px){.message-composer{grid-template-columns:1fr}.message-composer label:nth-of-type(3){grid-column:auto}.message-actions{display:grid;grid-template-columns:1fr 1fr}.message-actions button{justify-content:center}.login-card{padding:25px 20px}.topbar h2{font-size:17px}.topbar p{font-size:10px}.top-actions .avatar{display:none}.nav-link{min-width:0;overflow-wrap:anywhere}.panel-head{gap:10px;align-items:flex-start}.panel-head h2{line-height:1.35}.form-grid{padding:14px}.page-heading h1{font-size:21px}.stats article{min-width:0}.stats span{line-height:1.4}}
 @media(max-width:380px){.sidebar nav{grid-template-columns:1fr}.sidebar-foot{align-items:stretch}.admin-chip{min-width:0}.top-actions a{display:none}.stats{grid-template-columns:1fr 1fr}.stats article{padding:11px}.message-actions{grid-template-columns:1fr}}
+
+.message-composer select{width:100%;padding:12px 13px;border:1px solid #d7ddec;border-radius:9px;background:#f9faff;color:#18233c}
+.dark-theme .message-composer select{background:#101b31;border-color:#354565;color:#f2f5ff}
+.message-composer label{min-width:0}
+.message-composer input,.message-composer textarea,.message-composer select{font-size:14px}
+@media(max-width:700px){.message-composer select,.message-composer input,.message-composer textarea{font-size:16px}}
