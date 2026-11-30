@@ -375,6 +375,45 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
+    // Reflect admin-managed service records on the public homepage.
+    fetch('/api/site-content')
+        .then(res => res.json())
+        .then(data => {
+            const grid = document.getElementById('homeServiceGrid');
+            if (!grid || !Array.isArray(data.services) || !data.services.length) return;
+            const fragment = document.createDocumentFragment();
+            data.services.forEach(service => {
+                const card = document.createElement('article');
+                card.className = 'card';
+                const iconBox = document.createElement('div');
+                iconBox.className = 'icon-box';
+                const icon = document.createElement('i');
+                icon.className = service.icon || 'fas fa-microchip';
+                iconBox.appendChild(icon);
+                const title = document.createElement('h3');
+                title.textContent = service.name || 'Service';
+                const description = document.createElement('p');
+                description.textContent = service.description || '';
+                card.append(iconBox, title, description);
+                const features = String(service.features || '').split('|').map(x => x.trim()).filter(Boolean);
+                if (features.length) {
+                    const list = document.createElement('ul');
+                    list.className = 'card-features';
+                    features.forEach(feature => {
+                        const item = document.createElement('li');
+                        const tick = document.createElement('i');
+                        tick.className = 'fas fa-check';
+                        item.append(tick, document.createTextNode(' ' + feature));
+                        list.appendChild(item);
+                    });
+                    card.appendChild(list);
+                }
+                fragment.appendChild(card);
+            });
+            grid.replaceChildren(fragment);
+        })
+        .catch(() => {});
+
     // =========================================================================
     // 10. AI ASSISTANT CHATBOT & LIVE VOICE CALL SYSTEM
     // =========================================================================
