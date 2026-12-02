@@ -8,14 +8,14 @@
     "orientation": "portrait-primary",
     "icons": [
         {
-            "src": "logo.png",
+            "src": "m-nas-booking-logo.png",
             "type": "image/png",
-            "sizes": "192x192"
+            "sizes": "256x256"
         },
         {
-            "src": "logo.png",
+            "src": "m-nas-booking-logo.png",
             "type": "image/png",
-            "sizes": "512x512"
+            "sizes": "256x256"
         }
     ]
 }
