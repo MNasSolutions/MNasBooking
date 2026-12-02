@@ -18,16 +18,6 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "admin.mnasbooking.vercel.app"
-        }
-      ],
-      "destination": "/admin/"
-    },
-    {
       "source": "/api/admin/:path*",
       "destination": "/api/admin?route=:path*"
     }
