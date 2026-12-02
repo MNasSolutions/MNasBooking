@@ -1,20 +1,16 @@
 {
+  "id": "/",
   "name": "M Nas Booking",
-  "short_name": "M Nas Booking",
+  "short_name": "M Nas",
+  "description": "Book, manage and enjoy services with M Nas Booking.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#4F46E5",
+  "theme_color": "#ff6500",
   "orientation": "portrait-primary",
   "icons": [
-    {
-      "src": "/m-nas-booking-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/m-nas-booking-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ],
-  "id": "/",
-  "scope": "/",
   "prefer_related_applications": false
 }
