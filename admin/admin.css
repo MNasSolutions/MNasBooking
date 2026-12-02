@@ -183,3 +183,43 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .admin-reply p{white-space:pre-wrap;overflow-wrap:anywhere}
 .message-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:560px){.message-detail>summary{padding:13px;grid-template-columns:minmax(0,1fr)}.message-badges{justify-content:flex-start}.message-body{padding:12px}.message-controls button,.message-reply-form button{width:100%}}
+
+
+/* Inbox contrast fix: keep message cards and all message text readable in dark mode */
+.dark-theme .message-detail{
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+.dark-theme .message-detail>summary,
+.dark-theme .message-summary-title,
+.dark-theme .message-original,
+.dark-theme .message-body{
+  color:var(--ink)!important;
+}
+.dark-theme .message-detail>summary>small,
+.dark-theme .message-detail .hint{
+  color:var(--muted)!important;
+}
+.dark-theme .message-body{
+  background:var(--surface)!important;
+  border-top-color:var(--line)!important;
+}
+.dark-theme .message-reply-form,
+.dark-theme .admin-reply{
+  background:var(--surface-soft)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+.dark-theme .message-reply-form label,
+.dark-theme .admin-reply p{
+  color:var(--ink)!important;
+}
+.dark-theme .message-reply-form textarea{
+  background:#101b31!important;
+  color:#f2f5ff!important;
+  border-color:#455779!important;
+}
+.dark-theme .read-badge.read{background:#164b39;color:#baf5d5}
+.dark-theme .read-badge.unread{background:#5a3b16;color:#ffe0a6}
+.dark-theme .status-badge{background:#293957;color:#e2eaff}
