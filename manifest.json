@@ -1,21 +1,25 @@
 {
   "name": "M Nas Booking",
   "short_name": "M Nas Booking",
-  "start_url": "./index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#4F46E5",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "m-nas-booking-logo.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
+      "src": "/m-nas-booking-logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "m-nas-booking-logo.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
+      "src": "/m-nas-booking-logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ]
+  ],
+  "id": "/",
+  "scope": "/"
 }
