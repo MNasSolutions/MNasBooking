@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mnas-solutions-v2';
+const CACHE_NAME = 'mnas-booking-pwa-v3';
 
 const ASSETS_TO_CACHE = [
     './',
