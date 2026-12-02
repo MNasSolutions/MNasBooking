@@ -1193,7 +1193,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
                 if (data.content.site_logo_url) {
-                    document.querySelectorAll('img.logo-img, img.site-brand-logo').forEach(img => { img.src = data.content.site_logo_url; });
+                    document.querySelectorAll('img.logo-img, img.site-brand-logo').forEach(img => {
+                        img.onerror = () => { img.onerror = null; img.src = '/m-nas-booking-logo.svg'; };
+                        img.src = data.content.site_logo_url;
+                    });
                     const icon = document.querySelector('link[rel="icon"]');
                     if (icon) icon.href = data.content.site_logo_url;
                 }
