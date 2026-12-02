@@ -1,6 +1,6 @@
 {
-    "name": "M Nas Solutions",
-    "short_name": "M Nas",
+    "name": "M Nas Booking",
+    "short_name": "M Nas Booking",
     "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#ffffff",
