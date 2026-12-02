@@ -7,15 +7,10 @@
   "scope": "/admin/",
   "display": "standalone",
   "background_color": "#10172d",
-  "theme_color": "#10172d",
+  "theme_color": "#ff6500",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "/m-nas-booking-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/m-nas-booking-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
