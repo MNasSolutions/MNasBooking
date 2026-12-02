@@ -1,4 +1,5 @@
 {
+  "id": "/admin/",
   "name": "M Nas Admin",
   "short_name": "M Nas Admin",
   "description": "Secure administration app for M Nas Booking.",
@@ -8,11 +9,19 @@
   "background_color": "#10172d",
   "theme_color": "#10172d",
   "orientation": "any",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/m-nas-booking-logo.png",
       "sizes": "256x256",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin/admin-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
