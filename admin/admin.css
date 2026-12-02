@@ -160,3 +160,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .brand-logo-editor .hint{grid-column:1/-1;margin:0}
 .site-logo-preview{width:112px;height:112px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
 @media(max-width:520px){.brand-logo-editor{grid-template-columns:1fr}.site-logo-preview{grid-row:2;width:100px;height:100px}}
+
+
+/* Inbox message reading and reply thread */
+.message-detail{display:block;border:1px solid var(--line,#dbe1ea);border-radius:14px;padding:0;margin:0 0 12px;background:var(--panel,#fff);overflow:hidden}
+.message-detail>summary{list-style:none;cursor:pointer;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;align-items:center}
+.message-detail>summary::-webkit-details-marker{display:none}
+.message-summary-title{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.message-detail>summary>small{grid-column:1/-1;color:var(--muted,#788397);overflow-wrap:anywhere}
+.message-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.read-badge,.status-badge{font-size:11px;border-radius:999px;padding:4px 8px;background:#e9edf5;color:#536078}
+.read-badge.unread{background:#fff0d6;color:#9a5a00}
+.read-badge.read{background:#e1f5eb;color:#187447}
+.message-body{border-top:1px solid var(--line,#dbe1ea);padding:16px;min-width:0}
+.message-original{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0 0 16px}
+.message-reply-form{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--surface,#f5f7fb);margin:12px 0}
+.message-reply-form label{display:grid;gap:8px;font-weight:600}
+.message-reply-form textarea{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--line,#dbe1ea);border-radius:10px;font:inherit;resize:vertical;background:var(--panel,#fff);color:inherit}
+.message-reply-form .primary{justify-self:start}
+.message-reply-form .hint{overflow-wrap:anywhere}
+.admin-reply{padding:14px;border-left:3px solid #16a36a;background:var(--surface,#f5f7fb);border-radius:8px;margin:12px 0}
+.admin-reply p{white-space:pre-wrap;overflow-wrap:anywhere}
+.message-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){.message-detail>summary{padding:13px;grid-template-columns:minmax(0,1fr)}.message-badges{justify-content:flex-start}.message-body{padding:12px}.message-controls button,.message-reply-form button{width:100%}}
