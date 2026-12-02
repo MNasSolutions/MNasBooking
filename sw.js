@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mnas-booking-pwa-v3';
+const CACHE_NAME = 'mnas-booking-pwa-v4';
 
 const ASSETS_TO_CACHE = [
     './',
@@ -13,6 +13,7 @@ const ASSETS_TO_CACHE = [
     './icon-192.svg',
     './icon-512.svg',
     './manifest.json',
+    './m-nas-booking-logo.svg',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
     'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap'
 ];
