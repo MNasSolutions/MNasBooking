@@ -723,102 +723,184 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let vizInterval = null;
 
-    window.startAiVoiceCall = function () {
+    let callRestartTimer = null;
+    let callReplyInProgress = false;
+    let callFatalRecognitionError = false;
+
+    window.startAiVoiceCall = async function () {
         if (!aiCallModal) return;
+        if (!SpeechRecognition) {
+            aiCallModal.classList.add('active');
+            if (aiCallStatus) aiCallStatus.textContent = 'Voice calling is not supported by this browser. Please use the latest Chrome browser.';
+            return;
+        }
+
+        // Ask for microphone access directly from the user's call-button action.
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            try {
+                const permissionStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                permissionStream.getTracks().forEach(track => track.stop());
+            } catch (error) {
+                aiCallModal.classList.add('active');
+                if (aiCallStatus) {
+                    aiCallStatus.textContent = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError')
+                        ? 'Microphone access is blocked. Allow microphone permission for this website in your browser settings, then call again.'
+                        : 'The microphone could not be started. Check that it is connected and not being used by another app.';
+                }
+                return;
+            }
+        }
+
         aiCallModal.classList.add('active');
         if (aiChatWindow) aiChatWindow.classList.remove('open');
-
         isCallActive = true;
+        isMicMuted = false;
+        callReplyInProgress = false;
+        callFatalRecognitionError = false;
         callSeconds = 0;
         if (aiCallTimer) aiCallTimer.textContent = '00:00';
-        if (aiCallStatus) aiCallStatus.innerHTML = '<span style="width: 8px; height: 8px; background: #F59E0B; border-radius: 50%; display: inline-block;"></span> Connecting with M Nas AI...';
+        if (aiCallStatus) aiCallStatus.textContent = 'Microphone ready. Connecting to M Nas AI...';
+        if (aiCallMuteMicBtn) {
+            aiCallMuteMicBtn.style.background = 'rgba(255, 255, 255, 0.15)';
+            const icon = aiCallMuteMicBtn.querySelector('i');
+            if (icon) icon.className = 'fas fa-microphone';
+        }
 
         playBeep(480, 'sine', 0.2);
-
-        // Start call timer after short connecting delay
-        setTimeout(() => {
+        callTimerInterval = setInterval(() => {
             if (!isCallActive) return;
-            playBeep(880, 'triangle', 0.15);
-            if (aiCallStatus) aiCallStatus.innerHTML = '<span style="width: 8px; height: 8px; background: #34D399; border-radius: 50%; display: inline-block;"></span> Connected • Speaking';
+            callSeconds++;
+            const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+            const secs = String(callSeconds % 60).padStart(2, '0');
+            if (aiCallTimer) aiCallTimer.textContent = mins + ':' + secs;
+        }, 1000);
 
-            callTimerInterval = setInterval(() => {
-                callSeconds++;
-                const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
-                const secs = String(callSeconds % 60).padStart(2, '0');
-                if (aiCallTimer) aiCallTimer.textContent = `${mins}:${secs}`;
-            }, 1000);
+        const greeting = "Hello! Welcome to M Nas Solutions. I am your AI assistant. I can hear your questions about our services, products, and appointments. What can I help you with today?";
+        if (aiCallLiveSpeech) aiCallLiveSpeech.textContent = greeting;
+        if (aiCallStatus) aiCallStatus.textContent = 'Connected • Speaking';
+        vizInterval = setInterval(() => animateVisualizer(true), 120);
 
-            // AI greeting on voice call
-            const greeting = "Hello! Welcome to M Nas Solutions. I am your live AI diagnostic engineer. What device issue or technical service can I help you with today?";
-            if (aiCallLiveSpeech) aiCallLiveSpeech.textContent = `"${greeting}"`;
-
-            vizInterval = setInterval(() => animateVisualizer(true), 120);
-
-            speakText(greeting, () => {
-                // When AI stops speaking, start listening to user
-                if (isCallActive) {
-                    if (aiCallStatus) aiCallStatus.innerHTML = '<span style="width: 8px; height: 8px; background: #38BDF8; border-radius: 50%; display: inline-block;"></span> Connected • Listening to You...';
-                    clearInterval(vizInterval);
-                    animateVisualizer(false);
-                    startCallListening();
-                }
-            });
-        }, 700);
+        speakText(greeting, () => {
+            if (!isCallActive) return;
+            clearInterval(vizInterval);
+            animateVisualizer(false);
+            startCallListening();
+        });
     };
 
     function startCallListening() {
-        if (!SpeechRecognition || isMicMuted || !isCallActive) return;
+        if (!isCallActive || isMicMuted || callReplyInProgress || callFatalRecognitionError) return;
+        if (!SpeechRecognition) {
+            if (aiCallStatus) aiCallStatus.textContent = 'Speech recognition is unavailable in this browser.';
+            return;
+        }
+
+        if (callRestartTimer) {
+            clearTimeout(callRestartTimer);
+            callRestartTimer = null;
+        }
 
         try {
             if (callRecognition) {
-                callRecognition.abort();
+                try {
+                    callRecognition.onend = null;
+                    callRecognition.abort();
+                } catch (e) { }
+                callRecognition = null;
             }
-            callRecognition = new SpeechRecognition();
-            callRecognition.continuous = false;
-            callRecognition.interimResults = false;
-            callRecognition.lang = 'en-US';
 
-            callRecognition.onstart = () => {
-                if (aiCallStatus) aiCallStatus.innerHTML = '<span style="width: 8px; height: 8px; background: #38BDF8; border-radius: 50%; display: inline-block;"></span> Connected • Listening...';
+            const activeRecognition = new SpeechRecognition();
+            callRecognition = activeRecognition;
+            activeRecognition.continuous = false;
+            activeRecognition.interimResults = true;
+            activeRecognition.maxAlternatives = 1;
+            activeRecognition.lang = 'en-US';
+
+            let finalTranscript = '';
+            activeRecognition.onstart = () => {
+                if (isCallActive && aiCallStatus) aiCallStatus.textContent = 'Connected • Listening to you. Speak now.';
             };
 
-            callRecognition.onresult = (event) => {
-                const userVoiceText = event.results[0][0].transcript;
-                if (!userVoiceText) return;
+            activeRecognition.onresult = (event) => {
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript || '';
+                    if (event.results[i].isFinal) finalTranscript += transcript;
+                    else interimTranscript += transcript;
+                }
+                const shownText = (finalTranscript || interimTranscript).trim();
+                if (shownText && aiCallLiveSpeech) aiCallLiveSpeech.textContent = 'You: "' + shownText + '"';
 
-                if (aiCallLiveSpeech) aiCallLiveSpeech.textContent = `You: "${userVoiceText}"`;
-                if (aiCallStatus) aiCallStatus.innerHTML = '<span style="width: 8px; height: 8px; background: #F59E0B; border-radius: 50%; display: inline-block;"></span> Processing...';
+                if (finalTranscript.trim()) {
+                    const userVoiceText = finalTranscript.trim();
+                    callReplyInProgress = true;
+                    if (aiCallStatus) aiCallStatus.textContent = 'I heard you • Preparing an answer...';
 
-                setTimeout(() => {
-                    if (!isCallActive) return;
-                    const aiReply = generateAiReply(userVoiceText);
-                    if (aiCallLiveSpeech) aiCallLiveSpeech.textContent = `AI: "${aiReply}"`;
-                    if (aiCallStatus) aiCallStatus.innerHTML = '<span style="width: 8px; height: 8px; background: #34D399; border-radius: 50%; display: inline-block;"></span> AI Speaking...';
+                    setTimeout(() => {
+                        if (!isCallActive) return;
+                        const aiReply = generateAiReply(userVoiceText);
+                        if (aiCallLiveSpeech) aiCallLiveSpeech.textContent = 'M Nas AI: "' + aiReply + '"';
+                        if (aiCallStatus) aiCallStatus.textContent = 'Connected • Speaking';
+                        clearInterval(vizInterval);
+                        vizInterval = setInterval(() => animateVisualizer(true), 120);
 
-                    vizInterval = setInterval(() => animateVisualizer(true), 120);
-
-                    speakText(aiReply, () => {
-                        if (isCallActive) {
+                        speakText(aiReply, () => {
+                            if (!isCallActive) return;
                             clearInterval(vizInterval);
                             animateVisualizer(false);
-                            startCallListening(); // Continue conversation loop
-                        }
-                    });
-                }, 500);
-            };
-
-            callRecognition.onerror = () => {
-                if (isCallActive) {
-                    setTimeout(() => startCallListening(), 1000);
+                            callReplyInProgress = false;
+                            startCallListening();
+                        });
+                    }, 350);
                 }
             };
 
-            callRecognition.start();
-        } catch (e) { }
+            activeRecognition.onerror = (event) => {
+                const error = event && event.error ? event.error : 'unknown';
+                if (!isCallActive) return;
+                if (error === 'not-allowed' || error === 'service-not-allowed') {
+                    callFatalRecognitionError = true;
+                    if (aiCallStatus) aiCallStatus.textContent = 'Microphone permission was denied. Allow microphone access for this website and start the call again.';
+                } else if (error === 'audio-capture') {
+                    callFatalRecognitionError = true;
+                    if (aiCallStatus) aiCallStatus.textContent = 'No microphone was detected. Check your phone microphone and permissions.';
+                } else if (error === 'network') {
+                    if (aiCallStatus) aiCallStatus.textContent = 'Speech service connection problem. Reconnecting...';
+                } else if (error === 'no-speech') {
+                    if (aiCallStatus) aiCallStatus.textContent = 'I did not hear you. Listening again...';
+                } else {
+                    if (aiCallStatus) aiCallStatus.textContent = 'Microphone issue (' + error + '). Trying again...';
+                }
+            };
+
+            activeRecognition.onend = () => {
+                if (callRecognition === activeRecognition) callRecognition = null;
+                if (isCallActive && !isMicMuted && !callReplyInProgress && !callFatalRecognitionError) {
+                    if (aiCallStatus) aiCallStatus.textContent = 'Listening again... Please speak.';
+                    callRestartTimer = setTimeout(() => {
+                        callRestartTimer = null;
+                        startCallListening();
+                    }, 500);
+                }
+            };
+
+            activeRecognition.start();
+        } catch (error) {
+            if (isCallActive && !callReplyInProgress && !callFatalRecognitionError) {
+                if (aiCallStatus) aiCallStatus.textContent = 'Reconnecting to microphone...';
+                callRestartTimer = setTimeout(() => {
+                    callRestartTimer = null;
+                    startCallListening();
+                }, 900);
+            }
+        }
     }
 
     function endAiVoiceCall() {
         isCallActive = false;
+        callReplyInProgress = false;
+        callFatalRecognitionError = false;
+        if (callRestartTimer) { clearTimeout(callRestartTimer); callRestartTimer = null; }
         clearInterval(callTimerInterval);
         clearInterval(vizInterval);
         animateVisualizer(false);
