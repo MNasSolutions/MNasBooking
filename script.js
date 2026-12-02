@@ -1192,6 +1192,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         el.textContent = data.content[key];
                     }
                 });
+                if (data.content.site_logo_url) {
+                    document.querySelectorAll('img.logo-img').forEach(img => { img.src = data.content.site_logo_url; });
+                    const icon = document.querySelector('link[rel="icon"]');
+                    if (icon) icon.href = data.content.site_logo_url;
+                }
+                if (data.content.site_title) document.title = data.content.site_title;
             })
             .catch(() => {});
     }
