@@ -1,4 +1,4 @@
-const CACHE_NAME = 'm-nas-admin-shell-v2';
+const CACHE_NAME = 'm-nas-admin-shell-v3';
 const APP_SHELL = [
   '/admin/',
   '/admin/admin.css',
@@ -8,7 +8,7 @@ const APP_SHELL = [
   '/admin/admin-pwa.js',
   '/admin/admin-manifest.json',
   '/admin/admin-icon.svg',
-  '/m-nas-booking-logo.svg'
+  '/m-nas-booking-logo.png'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
