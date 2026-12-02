@@ -1,0 +1,2 @@
+.admin-install-button{white-space:nowrap}
+@media(max-width:520px){.admin-install-button{font-size:10px;padding:8px}.top-actions{gap:6px}.top-actions a{font-size:10px}}
