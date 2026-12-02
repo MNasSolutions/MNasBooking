@@ -12,16 +12,10 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/m-nas-booking-logo.png",
-      "sizes": "192x192 256x256",
-      "type": "image/png",
+      "src": "/m-nas-booking-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "/m-nas-booking-logo.png",
-      "sizes": "192x192 256x256",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
