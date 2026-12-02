@@ -154,3 +154,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
   .sidebar nav{display:grid!important}
   .admin-menu-toggle{display:none!important}
 }
+
+.brand-logo-editor{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+.brand-logo-editor .editor-field{grid-column:1}
+.brand-logo-editor .hint{grid-column:1/-1;margin:0}
+.site-logo-preview{width:112px;height:112px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+@media(max-width:520px){.brand-logo-editor{grid-template-columns:1fr}.site-logo-preview{grid-row:2;width:100px;height:100px}}
