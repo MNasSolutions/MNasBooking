@@ -9,17 +9,18 @@
   "icons": [
     {
       "src": "/m-nas-booking-logo.png",
-      "sizes": "256x256",
+      "sizes": "192x192 256x256",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "/m-nas-booking-logo.png",
-      "sizes": "256x256",
+      "sizes": "192x192 256x256",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ],
   "id": "/",
-  "scope": "/"
+  "scope": "/",
+  "prefer_related_applications": false
 }
