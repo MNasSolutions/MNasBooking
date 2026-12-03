@@ -1,5 +1,6 @@
 const routes = {
   account: require("../lib/admin/account"),
+  passkeys: require("../lib/admin/passkeys"),
   accounts: require("../lib/admin/accounts"),
   data: require("../lib/admin/data"),
   "delete-booking": require("../lib/admin/delete-booking"),
