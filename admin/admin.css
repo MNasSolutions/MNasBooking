@@ -258,3 +258,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .admin-editor-note{font-size:11px;color:var(--muted);margin:14px 0 0;line-height:1.5}
 .dark-theme .admin-permission-option{background:#101b31}
 @media(max-width:600px){.admin-editor{padding:17px;border-radius:16px}.admin-editor-head h2{font-size:20px}.admin-edit-permissions{grid-template-columns:1fr}.admin-row-actions{min-width:145px}.admin-editor-actions{display:grid;grid-template-columns:1fr 1fr}.admin-editor-actions button{width:100%;justify-content:center}}
+
+.passkey-login{width:100%;margin-top:10px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px}
+.login-card .passkey-login{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink)}
+#passkeyLoginHint{font-size:11px;text-align:center;margin:8px 0 0}
+#passkeySetupStatus{margin-top:12px}
