@@ -6,6 +6,7 @@
     "node": "22.x"
   },
   "dependencies": {
-    "nodemailer": "^7.0.10"
+    "nodemailer": "^7.0.10",
+    "@simplewebauthn/server": "^13.2.2"
   }
 }
