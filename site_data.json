@@ -9,16 +9,16 @@
     "nav_admin": "Admin",
     "nav_book_btn": "Book Now",
     "hero_badge": "Premier Technical & Engineering Services",
-    "hero_title": "Expert Solutions for Your Digital World",
-    "hero_desc": "From micro-soldering and motherboard repair to enterprise IT infrastructure, we deliver the precision expertise you need to succeed.",
+    "hero_title": "Hardware, Software & Creative Technology Solutions",
+    "hero_desc": "From rechargeable electronics and robotics to software development, technology education, graphic design and 3D animation, M Nas Solutions turns ideas into practical solutions.",
     "hero_btn_book": "Schedule a Service",
     "hero_btn_explore": "Explore Services",
-    "services_badge": "Full-Spectrum Technical Solutions",
+    "services_badge": "Hardware • Software • Creative Technology",
     "services_title": "Our Core Services",
-    "services_p": "Specialized high-grade technical solutions engineered for individuals, creators, and modern businesses.",
+    "services_p": "Practical technology products, development, training and creative services for individuals, businesses and institutions.",
     "booking_badge": "Quick & Easy Scheduling",
-    "booking_title": "Schedule a Technical Session",
-    "booking_desc": "Book certified electronics repair, motherboard micro-soldering, or enterprise networking with M Nas Solutions. Instant confirmation.",
+    "booking_title": "Book a Technology Service",
+    "booking_desc": "Choose a hardware, software, robotics, training or creative service and tell us what you need.",
     "form_label_name": "Full Name",
     "form_label_email": "Email Address",
     "form_label_phone": "Phone Number (WhatsApp Preferred)",
@@ -69,83 +69,59 @@
     "ai_assistant_subtitle": "Online • Voice Enabled",
     "ai_welcome_msg": "Hello! 👋 I am your M Nas AI Assistant. How can I help you today? Ask questions or tap the phone icon to start a Voice Call!",
     "ai_voice_greeting": "Hello! Welcome to M Nas Solutions. I am your live AI diagnostic engineer. What device issue or technical service can I help you with today?",
-    "footer_about": "Your trusted partner for modern technical solutions, certified hardware diagnostics, electronics repair, and enterprise IT consulting.",
+    "footer_about": "M Nas Solutions delivers hardware products, software development, robotics, technology education and creative digital services.",
     "footer_quick_links": "Quick Links",
     "footer_services_title": "E-Commerce & Help",
     "footer_location_title": "Office Location",
     "footer_copyright": "© 2026 M Nas Solutions. All rights reserved.",
-    "booking_services": "Electronics Repair,Technical Support & OS Diagnostics,Network Infrastructure,Cloud Migration,Cyber Security & Malware Removal,Data Recovery,General Technical Consultation"
+    "booking_services": "Software Development & Technology Education,Rechargeable Lights & Power Solutions,Robotics & Hardware Engineering,Graphic Design & Digital Media"
   },
   "services": [
     {
       "id": 1,
-      "name": "Electronics Repair",
-      "icon": "fas fa-microchip",
-      "description": "Advanced board-level diagnostics, component replacement, and repair for laptops, phones, and hardware.",
+      "name": "Software Development & Technology Education",
+      "icon": "fas fa-code",
+      "description": "We build practical digital solutions and help learners develop technology skills through guided online classes and hands-on training.",
       "features": [
-        "Chip-level micro-soldering & BGA reballing",
-        "Display, digitizer & hinge replacement",
-        "Power rail & liquid damage recovery"
+        "Website and web application development",
+        "Software, simulations and digital solutions",
+        "Online technology classes and practical tutorials"
       ],
       "in_booking": 1
     },
     {
       "id": 2,
-      "name": "Technical Support",
-      "icon": "fas fa-headset",
-      "description": "Rapid response troubleshooting for operating systems, corrupted data, malware removal, and driver conflicts.",
+      "name": "Rechargeable Lights & Power Solutions",
+      "icon": "fas fa-lightbulb",
+      "description": "Reliable rechargeable lighting and portable power products designed for homes, offices, shops and everyday use.",
       "features": [
-        "Windows & macOS operating system support",
-        "Data backup & file recovery",
-        "Remote & on-site assistance"
+        "M Nas Solutions rechargeable lights",
+        "Power banks and portable charging solutions",
+        "Product assembly, testing and support"
       ],
       "in_booking": 1
     },
     {
       "id": 3,
-      "name": "Network & Infrastructure",
-      "icon": "fas fa-network-wired",
-      "description": "Enterprise WiFi setup, secure router configurations, firewall installations, and structured cabling.",
+      "name": "Robotics & Hardware Engineering",
+      "icon": "fas fa-robot",
+      "description": "Hardware innovation, electronics projects and robotics solutions that bring ideas into working physical products.",
       "features": [
-        "Seamless mesh WiFi deployments",
-        "VLAN segmentation & QoS configuration",
-        "Hardware firewall & VPN gateway setup"
+        "Robotic cars and robotics projects",
+        "Electronics and hardware prototyping",
+        "Open-source hardware development and demonstrations"
       ],
       "in_booking": 1
     },
     {
       "id": 4,
-      "name": "Cloud Migration",
-      "icon": "fas fa-cloud",
-      "description": "Transition legacy workflows into robust cloud environments with zero data loss.",
+      "name": "Graphic Design & Digital Media",
+      "icon": "fas fa-photo-video",
+      "description": "Creative visual and motion content for brands, businesses, educators and digital platforms.",
       "features": [
-        "Google Workspace & MS 365 setup",
-        "AWS & Azure cloud setup",
-        "Automated off-site disaster backups"
-      ],
-      "in_booking": 1
-    },
-    {
-      "id": 5,
-      "name": "Data Recovery",
-      "icon": "fas fa-database",
-      "description": "Specialized recovery protocols for corrupted SSDs, dropped hard drives, formatted partitions, and RAID arrays.",
-      "features": [
-        "Logical & physical sector recovery",
-        "Formatted drive retrieval",
-        "Confidentiality guaranteed"
-      ],
-      "in_booking": 1
-    },
-    {
-      "id": 6,
-      "name": "Cyber Security & Audits",
-      "icon": "fas fa-shield-alt",
-      "description": "Proactive vulnerability assessments, malware remediation, and security hardening.",
-      "features": [
-        "Ransomware neutralization",
-        "Security posture & vulnerability audits",
-        "Endpoint encryption & MFA enforcement"
+        "Graphic design and branding materials",
+        "3D modeling and 3D animation",
+        "Video editing and promotional content"
       ],
       "in_booking": 1
     }
